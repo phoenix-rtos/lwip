@@ -1,0 +1,19 @@
+src/api/sockets.c
+  s_9249e0daca8d51::t_7e216c75ecb558 173-182,3096-3097,3190,3196,3505-3508,3644,3650
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8d600e92252fc34f33a07dda0d3d7bd2f27da8c0",
+  "prompts": {},
+  "sessions": {
+    "s_9249e0daca8d51": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19f7aee4-564a-4f19-a4cf-f4164fcf534e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marek Białowąs <marek.bialowas@phoenix-rtos.com>"
+    }
+  }
+}
