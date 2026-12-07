@@ -729,7 +729,9 @@ lwip_bind(int s, const struct sockaddr *name, socklen_t namelen)
 #if LWIP_NETPACKET
   if (NETCONNTYPE_GROUP(netconn_type(sock->conn)) == NETCONN_NETPACKET_RAW) {
     const struct sockaddr_ll *ll = (const struct sockaddr_ll *) name;
-    if (name == NULL || namelen != sizeof(struct sockaddr_ll) || ll->sll_family != AF_PACKET) {
+    if (name == NULL || namelen != sizeof(struct sockaddr_ll) || ll->sll_family != AF_PACKET ||
+        ll->sll_ifindex < 0 || ll->sll_ifindex > 0xff) {
+      /* netif indexes are u8_t: reject what would be truncated */
       err = ERR_VAL;
     } else {
       err = netconn_bind_if(sock->conn, ll->sll_ifindex);
@@ -1695,7 +1697,7 @@ lwip_sendto(int s, const void *data, size_t size, int flags,
       done_socket(sock);
       return -1;
     }
-    if (ll->sll_halen > ETH_HWADDR_LEN) {
+    if (ll->sll_halen > ETH_HWADDR_LEN || ll->sll_ifindex < 0 || ll->sll_ifindex > 0xff) {
       sock_set_errno(sock, err_to_errno(ERR_ARG));
       done_socket(sock);
       return -1;
