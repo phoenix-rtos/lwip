@@ -1695,8 +1695,13 @@ lwip_sendto(int s, const void *data, size_t size, int flags,
       done_socket(sock);
       return -1;
     }
+    if (ll->sll_halen > ETH_HWADDR_LEN) {
+      sock_set_errno(sock, err_to_errno(ERR_ARG));
+      done_socket(sock);
+      return -1;
+    }
     netif = netif_get_by_index(ll->sll_ifindex);
-    if (netif != sock->conn->pcb.netpacket->netif) {
+    if ((netif == NULL) || (netif != sock->conn->pcb.netpacket->netif)) {
       sock_set_errno(sock, err_to_errno(ERR_ARG));
       done_socket(sock);
       return -1;
